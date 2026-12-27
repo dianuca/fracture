@@ -1,10 +1,10 @@
 # Fracture
 
-One sphere, nine states of mind. A scroll-driven 3D piece in a single unbroken shot.
+One sphere, eleven states of mind. A scroll-driven 3D piece in a single unbroken shot.
 
 **[dianuca.github.io/fracture](https://dianuca.github.io/fracture/)**
 
-Isolation, Anxiety, Memory, Love, Anger, Grief, Numbness, Acceptance, Rebirth. Scroll to move, hold to act. There are three endings, and the music is made live in the browser.
+Isolation, Anxiety, Memory, Love, Shame, Anger, Grief, Numbness, Hope, Acceptance, Rebirth. Scroll to move, hold to act. There are three endings, and the music is made live in the browser.
 
 It is fiction. It does not measure or assess anyone.
 

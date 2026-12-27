@@ -54,7 +54,7 @@ export function init(el) {
   aoM = new THREE.ShaderMaterial({ depthTest: false, uniforms: { d: { value: null }, pr: { value: new THREE.Vector4() }, rad: { value: .7 } }, vertexShader: VS,
     fragmentShader: `varying vec2 u;uniform sampler2D d;uniform vec4 pr;uniform float rad;float vz(vec2 q){float z=texture2D(d,q).x;return pr.z*pr.w/((pr.w-pr.z)*z-pr.w);}vec3 ps(vec2 q){float z=vz(q);return vec3((q*2.-1.)*-z/pr.xy,z);}
     void main(){vec3 p=ps(u),n=normalize(cross(dFdx(p),dFdy(p)));float o=0.,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(p.z<-45.){gl_FragColor=vec4(1.);return;}
-    for(float i=0.;i<14.;i++){float a=(i+j)*2.39996,r=sqrt((i+.5)/14.);vec2 q=u+vec2(cos(a),sin(a))*r*rad*pr.xy*.5/max(-p.z,.4);vec3 v=ps(clamp(q,0.,1.))-p;float l=length(v)+1e-4;o+=max(0.,dot(n,v)/l-.14-.012*-p.z)*smoothstep(rad*2.2,rad*.4,l);}
+    for(float i=0.;i<14.;i++){float a=(i+j)*2.39996,r=sqrt((i+.5)/14.);vec2 q=u+vec2(cos(a),sin(a))*r*rad*pr.xy*.5/max(-p.z,.4);vec3 v=ps(clamp(q,0.,1.))-p;float l=length(v)+1e-4;o+=max(0.,(dot(n,v)-.0035*-p.z)/l-.14-.012*-p.z)*smoothstep(rad*2.2,rad*.4,l);}
     float ao=1.-min(1.,o/14.*2.1);gl_FragColor=vec4(mix(ao,1.,smoothstep(22.,45.,-p.z)));}` });
   rayM = new THREE.ShaderMaterial({ depthTest: false, uniforms: { t: { value: null }, s: { value: new THREE.Vector2() } }, vertexShader: VS, fragmentShader: `varying vec2 u;uniform sampler2D t;uniform vec2 s;void main(){vec2 d=(s-u)/26.;float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec2 q=u+d*j;vec3 c=vec3(0.);float w=1.;for(int i=0;i<24;i++){if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c+=texture2D(t,q).rgb*w;w*=.955;q+=d;}gl_FragColor=vec4(c/24.,1.);}` });
   const U1 = v => ({ value: v });
@@ -85,7 +85,7 @@ function rtMain(depth) { const t = new THREE.WebGLRenderTarget(W, H, { type: THR
 /* Times a few of the heaviest moments before anything is shown, then settles on one picture size and keeps it. */
 export function measure(world, moments) {
   const g = R.getContext(), px = new Uint8Array(4), sync = () => g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); let worst = 0; for (const f of moments) { f(); render(world); sync(); const t = performance.now(); render(world); render(world); render(world); sync(); worst = Math.max(worst, (performance.now() - t) / 3); }
-  const now = W * H; room = Math.max(9e5, Math.min(5.2e6, now * 11.5 / Math.max(1, worst))); resize(); render(world); return [Math.round(worst * 10) / 10, W, H];
+  const now = W * H; room = Math.max(matchMedia('(pointer:coarse)').matches ? 6.5e5 : 9e5, Math.min(5.2e6, now * 11.5 / Math.max(1, worst))); resize(); render(world); return [Math.round(worst * 10) / 10, W, H];
 }
 /* A last resort, for a machine that slows down later on. */
 let slow = 0, seen = 0, drops = 0; export function adapt(ms) { if (ms > 250) return; seen++; slow += ms > 27 ? 1 : 0; if (seen < 200) return; if (slow > 110 && drops < 2) { drops++; scale *= .84; resize(); } seen = slow = 0; }
