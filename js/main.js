@@ -56,7 +56,7 @@ function frame(n) { requestAnimationFrame(frame); if (paused || document.hidden 
 (async () => {
   load(); $('rail').replaceChildren(...['Fracture', ...T.names, 'The others'].map((n, i) => { const b = document.createElement('button'), l = document.createElement('span'); l.textContent = n; b.append(l, document.createElement('i')); b.onclick = () => go(i); return b; }));
   const wait = () => new Promise(r => setTimeout(r, 0)), bar = k => $('load').style.setProperty('--k', k); bar(.1);
-  try { K.init(c); } catch (e) { console.error(e); $('note').textContent = T.nogl; $('load').hidden = true; return; }
+  try { K.init(c); } catch (e) { console.error(e); $('note').textContent = T.nogl; $('load').hidden = true; $('b-start').hidden = $('bar').hidden = true; document.body.classList.add('ready'); return; }
   try { await Promise.race([document.fonts.load('600 100px "Host Grotesk"', 'Fracture'), new Promise(r => setTimeout(r, 2500))]); } catch {}
   bar(.25); await wait(); W = build(); bar(.55); await wait();
   W.boom = () => { A.broke(); FX.pulse = O.distort || O.motion ? 0 : .8; A.grit(Z, 700, 1.6, .9, .5); A.grit(Z, 90, 4, 1, .7); A.tone(Z, 38, 5, .6); if (S.burst) setTimeout(() => { way = 1; goal = Math.max(goal, 5.44); idle = -2.6; }, 200); }; W.onmend = () => [294, 440, 587, 880].forEach((f, i) => setTimeout(() => A.tone(Z, f, 6, .14, 'triangle'), i * 220)); W.onsink = i => { if (i % 3 === 0) A.grit(Z, 420, .7, .16, .6); }; W.onsee = (n, k) => { A.join(k); if (n === 1) { set($('e1'), T.others[0], 1200); setTimeout(() => set($('e2'), T.others[1], 1200), 900); } }; W.onwipe = () => A.grit(Z, 2600, .16, .035, 2);
