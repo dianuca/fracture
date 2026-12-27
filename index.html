@@ -15,7 +15,7 @@ button{font:inherit;font-weight:500;color:inherit;background:none;border:0;min-h
 </style></head><body>
 <canvas id="c" aria-label="Fracture"></canvas>
 <style>
-.g{position:fixed;transition:opacity .7s;color:var(--ink)}.g.off{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}body:not(.ready) .g{opacity:0}
+.g{position:fixed;transition:opacity .7s;color:var(--ink);text-shadow:0 0 14px var(--halo,transparent),0 0 34px var(--halo,transparent)}.g button{text-shadow:inherit}.g.off{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}body:not(.ready) .g{opacity:0}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #intro{left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,34px);display:flex;align-items:end;justify-content:space-between;gap:24px;pointer-events:none}#intro p{margin:0;max-width:34em;font-size:15px}#intro p:first-child{font-size:clamp(20px,1.9vw,27px);line-height:1.22;max-width:19em;margin-bottom:10px}#b-start{pointer-events:auto;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 8px}#b-start i{width:1px;height:42px;background:linear-gradient(currentColor,currentColor) no-repeat 0 0/1px 16px;animation:d 2s infinite cubic-bezier(.6,0,.3,1)}@keyframes d{from{background-position:0 -16px}to{background-position:0 44px}}
 #copy{left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,34px);max-width:min(30em,calc(100vw - 90px));pointer-events:none}#name{margin:0;font-weight:500;font-size:clamp(30px,3.4vw,50px);line-height:1.05;letter-spacing:-.022em}#line{margin:6px 0 0;font-size:clamp(17px,1.35vw,20px)}#act{margin:18px 0 0;font-size:15px;font-weight:600}

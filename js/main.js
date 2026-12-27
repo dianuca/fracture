@@ -46,7 +46,7 @@ export function step(dt, show = true) {
   { const w = 2 / (O.motion ? .3 : .52), x = w * dt, q = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = s - goal, tv = (vel + w * d) * dt; vel = (vel - w * tv) * q; s = goal + (d + tv) * q; }      // a damped spring: speed never jumps
   if (Math.abs(s - goal) < .0003 && Math.abs(vel) < .002) { s = goal; vel = 0; } const k = Math.round(s); if (k !== stop && Math.abs(s - k) < .36) arrive(k); else if (Math.abs(s - stop) > .42 && stop > 0 && stop < 10) $('copy').classList.add('off');
   W.update(dt, s, ptr, holding, drag); drag = [drag[0] * Math.exp(-7 * dt), drag[1] * Math.exp(-7 * dt)]; FX.fade = Math.max(0, FX.fade - dt * .55);
-  if (W.ink !== ink) document.documentElement.style.setProperty('--ink', ink = W.ink); { const h = W.hold.toFixed(2); if (h !== hk) $('cur').style.setProperty('--k', hk = h); const on = holding || W.hold > .02; if (on !== $('cur').lit) $('cur').classList.toggle('on', $('cur').lit = on); }
+  if (W.ink !== ink) { const d = document.documentElement.style; d.setProperty('--ink', ink = W.ink); d.setProperty('--halo', parseInt(ink.slice(1, 3), 16) > 128 ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.85)'); } { const h = W.hold.toFixed(2); if (h !== hk) $('cur').style.setProperty('--k', hk = h); const on = holding || W.hold > .02; if (on !== $('cur').lit) $('cur').classList.toggle('on', $('cur').lit = on); }
   A.score(s, W);
   A.rain(paused ? 0 : W.rain || 0); if (show) K.render(W);
 }

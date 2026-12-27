@@ -23,6 +23,7 @@ python3 -m http.server 8000
 | `index.html` | The page, its text and its controls |
 | `js/main.js` | Scrolling, input, start-up |
 | `js/stage.js` | The sphere and everything it becomes |
+| `js/backdrop.js` | The sky, and the stone that rebuilds itself for every state |
 | `js/core.js` | Rendering: light, reflections, depth of field |
 | `js/audio.js` | The score and the sounds |
 | `js/story.js` | Words, settings, endings |
