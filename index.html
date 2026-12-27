@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fracture</title>
+<meta name="description" content="One sphere, nine states of mind. A scroll-driven 3D piece in three.js.">
+<meta property="og:title" content="Fracture">
+<meta property="og:description" content="One sphere, nine states of mind.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap">
+<style>
+:root{--ink:#1c1b1a;color-scheme:light}*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#b9b7b2;color:var(--ink);transition:color .8s}
+body{font:400 17px/1.4 "Host Grotesk","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:0;min-height:44px;padding:8px 12px;cursor:pointer}button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style></head><body>
+<canvas id="c" aria-label="Fracture"></canvas>
+<style>
+.g{position:fixed;transition:opacity .7s;color:var(--ink)}.g.off{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}body:not(.ready) .g{opacity:0}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#intro{left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,34px);display:flex;align-items:end;justify-content:space-between;gap:24px;pointer-events:none}#intro p{margin:0;max-width:34em;font-size:15px}#intro p:first-child{font-size:clamp(20px,1.9vw,27px);line-height:1.22;max-width:19em;margin-bottom:10px}#b-start{pointer-events:auto;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 8px}#b-start i{width:1px;height:42px;background:linear-gradient(currentColor,currentColor) no-repeat 0 0/1px 16px;animation:d 2s infinite cubic-bezier(.6,0,.3,1)}@keyframes d{from{background-position:0 -16px}to{background-position:0 44px}}
+#copy{left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,34px);max-width:min(30em,calc(100vw - 90px));pointer-events:none}#name{margin:0;font-weight:500;font-size:clamp(30px,3.4vw,50px);line-height:1.05;letter-spacing:-.022em}#line{margin:6px 0 0;font-size:clamp(17px,1.35vw,20px)}#act{margin:18px 0 0;font-size:15px;font-weight:600}
+#bar{top:10px;right:clamp(6px,2vw,28px);display:flex;font-size:15px}
+#rail{right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column}#rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:min(32px,6.4vh);padding:0;font-size:14px;text-decoration:none}#rail i{width:14px;height:1px;background:currentColor;opacity:.5;transition:.4s}#rail [aria-current=true] i{width:36px;height:2px;opacity:1}#rail span{opacity:0;transition:.25s}#rail:hover span,#rail :focus-visible span{opacity:1}
+#cur{position:fixed;left:0;top:0;pointer-events:none;color:var(--ink);will-change:translate;transition:color .6s}#cur svg{position:absolute;left:-32px;top:-32px;width:64px;height:64px;fill:none;stroke:currentColor;transform:scale(.3);transition:transform .45s cubic-bezier(.2,.8,.2,1)}#cur.on svg{transform:scale(1)}#cur .t{stroke-width:1;opacity:.5}#cur .k{stroke-width:2.5;stroke-dasharray:var(--k,0) 1;transform:rotate(-90deg);transform-origin:50% 50%}#cur b{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:currentColor}
+#end{left:0;right:0;bottom:0;padding:130px 20px clamp(24px,6vh,60px);background:linear-gradient(transparent,#3f4550d9 60%);text-align:center;opacity:0;visibility:hidden;pointer-events:none}#end.on{opacity:1;visibility:visible;pointer-events:auto}#end p{margin:0;font-weight:500;font-size:clamp(25px,3vw,44px);line-height:1.12;letter-spacing:-.02em;min-height:1.12em}#end small{display:inline-block;margin-top:14px;font-size:15px;font-weight:600}#end button{margin-top:4px}#end,#end p{pointer-events:none!important}#end button{pointer-events:auto}
+#load{position:fixed;left:0;right:0;top:50%;margin:auto;width:min(220px,50vw);height:1px;background:linear-gradient(currentColor,currentColor) no-repeat 0/calc(var(--k,0)*100%) 100%;transition:background-size .4s,opacity .6s}.ready #load{opacity:0}
+dialog{border:0;padding:0;width:100vw;height:100%;max-width:none;max-height:none;background:#1c1b1ae6;color:#f1efea;overflow:auto}dialog.out{background:#dfe3e0;color:#23302d}dialog:not(.out) #calm{display:none}#box{min-height:100%;max-width:520px;margin:auto;padding:40px 24px;display:flex;flex-direction:column;justify-content:center;gap:20px}#calm{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.2}#box label{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:20px}input{accent-color:currentColor;width:22px;height:22px}input[type=range]{width:min(200px,45vw)}.row{display:flex;gap:8px;margin-left:-12px}
+@media(max-width:700px){#rail{top:60%}#rail button{min-height:26px}#rail span{display:none}#intro{align-items:end}#intro p{font-size:14px}#intro p:first-child{font-size:20px}}@media(pointer:coarse){#cur:not(.on){opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+<h1>Fracture</h1>
+<div id="load" role="progressbar" aria-label="Loading"></div>
+<section id="intro" class="g"><div><p id="lead">One sphere. Nine states of mind.</p><p id="note">Has flashes of red and a sudden break. You can leave at any moment. It is fiction, and it does not assess you.</p></div><button id="b-start">Scroll<i></i></button></section>
+<section id="copy" class="g off" aria-live="polite"><h2 id="name"></h2><p id="line"></p><p id="act"></p></section>
+<nav id="rail" class="g" aria-label="States"></nav>
+<div id="bar" class="g"><button id="b-set">Settings</button><button id="b-leave">Leave</button></div>
+<section id="end" class="g" inert><p id="e1"></p><p id="e2"></p><small id="e3"></small><br><button id="b-again">Begin again</button></section>
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="28"/><circle class="k" cx="32" cy="32" r="28" pathLength="1"/></svg><b></b></div>
+<dialog id="panel" aria-label="Settings"><div id="box"><p id="calm">You are outside. Nothing here is waiting for an answer.</p>
+  <div><label for="o-motion">Reduced motion<input type="checkbox" id="o-motion"></label><label for="o-distort">Reduced distortion<input type="checkbox" id="o-distort"></label><label for="o-sound">Sound<input type="checkbox" id="o-sound"></label><label for="o-vol">Volume<input type="range" id="o-vol" min="0" max="100"></label></div>
+  <div class="row"><button id="b-back" autofocus>Go back in</button><button id="b-top">Begin again</button></div></div></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body></html>
