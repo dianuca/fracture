@@ -28,6 +28,6 @@ python3 -m http.server 8000
 | `js/story.js` | Words, settings, endings |
 | `js/geo.js`, `js/nerve.js` | Broken pieces, branches |
 
-three.js 0.170.0 is loaded from jsDelivr, and the typeface, Host Grotesk, from Google Fonts.
+three.js 0.170.0 (MIT) is in `vendor/`. The typeface, Host Grotesk, comes from Google Fonts.
 
 `Settings` has reduced motion, reduced distortion and volume. `Leave` or Esc stops everything at once.
