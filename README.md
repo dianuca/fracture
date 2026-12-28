@@ -32,7 +32,3 @@ python3 -m http.server 8000
 three.js 0.170.0 (MIT) is in `vendor/`. The typeface, Host Grotesk, comes from Google Fonts.
 
 `Settings` has reduced motion, reduced distortion and volume. `Leave` or Esc stops everything at once.
-
-## Neither
-
-`dark/` is a second, darker piece: a house at night, with two doors at the end of the hall. It is a first part (the hall and the kitchen). The rooms are modelled and their light calculated in Blender by the scripts in `dark/source/`; three.js shows them.
